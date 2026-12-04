@@ -1,0 +1,26 @@
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+
+# Installed agent skills (third-party, reinstallable)
+.claude/skills/
+.claude/settings.local.json
+.agents/
+agent/
+skills-lock.json
+.impeccable/
+
+# Raw generation sources (optimized copies live in site/src/assets)
+media-src/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log

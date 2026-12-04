@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  /* Three brand colors pulled from the salon: warm cream walls, brushed gold, and the champagne logo background */
+  --color-cream: #faf6ef;
+  --color-sand: #efe6d6;
+  --color-gold: #806128;
+  --color-gold-light: #c9a45c;
+  --color-champagne: #d8be86;
+  --color-espresso: #2a2420;
+  --color-espresso-soft: #5b514a;
+  --font-sans: "Cormorant Garamond", Georgia, ui-serif, serif;
+  --font-weight-medium: 600;
+  --text-sm: 1rem;
+  --text-base: clamp(1.125rem, calc(1.075rem + 0.25vw), 1.25rem);
+  --text-base--line-height: 1.45;
+  --text-lg: clamp(1.25rem, calc(1.2rem + 0.25vw), 1.375rem);
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-base text-espresso font-sans font-semibold antialiased;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-espresso);
+}
+
+input, textarea {
+  caret-color: var(--color-gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+/* Reveal: hidden only once JS marks the page ready, so content stays visible without JS */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+}
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reviews marquee: drifts left to right */
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-track {
+  animation: marquee-ltr 60s linear infinite;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 44s linear infinite;
+}
+
+.gallery-track-reverse {
+  animation-direction: reverse;
+}
+
+.hero-rating-star {
+  filter: drop-shadow(0 0 4px #ffe38a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .review-star {
+    animation: review-star-shine 1.8s ease-in-out infinite;
+  }
+  .review-stars > span:nth-child(even) .review-star {
+    animation-delay: -0.9s;
+  }
+}
+
+@keyframes review-star-shine {
+  0%, 100% { fill: #ffdf45; }
+  45% { fill: #fff9b0; }
+  70% { fill: #ffc400; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-ready .about-points > li {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 500ms var(--ease-out-soft), transform 500ms var(--ease-out-soft);
+  }
+  .js-ready .about-points > li:nth-child(2) {
+    transform: translateX(20px);
+    transition-delay: 150ms;
+  }
+  .js-ready .about-points > li:nth-child(3) {
+    transition-delay: 300ms;
+  }
+  .js-ready .about-points.is-visible > li {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Splash screen (homepage document load) */
+.splash {
+  --splash-duration: 1350ms;
+  --splash-logo-size: clamp(104px, 30vw, 168px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  /* Sit slightly above true center so the logo looks optically centered */
+  padding-bottom: 4vh;
+  background: radial-gradient(ellipse at 50% 46%, #e7d5a8, #d8bc83 55%, #c7a76d);
+  pointer-events: none;
+  animation: splash-out var(--splash-duration) linear forwards;
+}
+.splash-logo {
+  position: relative;
+  width: var(--splash-logo-size);
+  overflow: hidden;
+  border-radius: 14%;
+  box-shadow: 0 18px 40px -22px rgb(42 36 32 / 0.45);
+  opacity: 0;
+  animation: splash-logo-in var(--splash-duration) var(--ease-out-soft) forwards;
+}
+.splash-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.splash-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 34%, rgb(255 246 211 / 0.42) 50%, transparent 66%);
+  animation: splash-shine var(--splash-duration) ease-in-out forwards;
+}
+@keyframes splash-logo-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+  29% { opacity: 1; transform: translateY(-2px) scale(1.04); }
+  49%, 72% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes splash-shine {
+  0%, 29% { transform: translateX(-110%); }
+  68%, 100% { transform: translateX(110%); }
+}
+@keyframes splash-out {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+dialog::backdrop {
+  background: rgb(42 36 32 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track { animation: none; }
+  .gallery-track {
+    width: auto;
+    animation: none;
+  }
+  .gallery-track > [aria-hidden] { display: none; }
+  .splash { display: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
